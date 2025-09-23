@@ -11,10 +11,10 @@ VoiceVox と OpenAI を使った読み上げ/会話 Discord Bot、ゆのはち�
 ## 前提条件
 
 - Python 3.10+
-- FFmpeg（パスが通っていること）
+- FFmpeg
 - VoiceVox エンジン（ローカル）
 - Discord Bot トークン
-- OpenAI API キー
+- OpenAI API キー（リクエストを投げる場合必要）
 
 ## セットアップ
 
@@ -61,7 +61,7 @@ python .\yunoha-bot.py
 - `yunoha_disconnect` … VC を離脱（読み上げキュー／タスクを停止）
 - `yunoha_settings_set_readmax <数値>` … 読み上げ最大文字数（セッション中）
 - `yunoha_clearqueue [stop_current:true]` … 合成/再生キューをクリア（再生中停止も可）
-- 会話: `yunoha_ai_singletalk` / `yunoha_ai_singletalk2`（AIモデルやふわふわした応答の切替）
+- 会話: `yunoha_ai_singletalk` / `yunoha_ai_singletalk2`（AIモデルやふわふわした応答の切替可能）
 
 ## アーキテクチャ概要
 
@@ -82,7 +82,7 @@ python .\yunoha-bot.py
 
 ## 永続キャッシュ（音声）
 
-- 保存先: `storage/voices/` （WAV）、`storage/voices/cache.json` （」タデータ）
+- 保存先: `storage/voices/` （WAV）、`storage/voices/cache.json` （メタデータ）
 - 概要: 同一テキスト読み上げはキャッシュを再利用。容量はLRUで制御（`MAX_CACHE_SIZE`）
 
 メタデータ例：
