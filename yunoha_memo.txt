@@ -1,0 +1,60 @@
+yunoha_data
+yunoha_data                         # ＝1つの JSON ファイルに保存（将来拡張予定）
+├─ global               … ゆのはちゃん共通設定
+│    ├─ language
+│    └─ default_voice
+├─ servers              … ギルド単位にぶら下げる
+│    ├─ <guild_id>      … 例 "123456789012345678"
+│    │    ├─ settings   … サーバー固有の永続設定
+│    │    │    ├─ prefix
+│    │    │    ├─ auto_join
+│    │    │    ├─ system_voice
+│    │    │    └─ dictionary
+│    │    │         ├─ key
+│    │    │         └─ value
+│    │    └─ users
+│    │         ├─ <user_id>          … 例 "987654321098765432"
+│    │         │    └─ settings      … サーバー内での当人専用設定
+│    │         │         ├─ nick
+│    │         │         └─ voice
+│    │         └─ …
+│    └─ …
+├─ users                … Discord 全体でのユーザー共通設定
+│    ├─ <user_id>
+│    │    ├─ display_name
+│    │    └─ tone
+│    └─ …
+└─ version              … スキーマバージョン
+
+voices cache (storage/voices/cache.json)
+# 生成した WAV のメタ情報を text キーで永続化。LRU により MAX_CACHE_SIZE を超えないよう自動清掃。
+{
+  "<text>": {
+    "file": "storage/voices/yunoha_YYYYMMDD_HHMMSS.wav",
+    "size": <int(bytes)>,
+    "speaker_id": <int|null>,
+    "style_id": <int|null>,
+    "last_access": "ISO8601(UTC)"
+  },
+  "こんにちは！": {
+    "file": "storage/voices/yunoha_20250923_230102.wav",
+    "size": 123456,
+    "speaker_id": 1,
+    "style_id": null,
+    "last_access": "2025-09-23T23:01:22.345678+00:00"
+  }
+}
+
+runtime (per guild, models.cache.connections)
+# セッション中のみ保持（永続化しない）
+{
+  "speaker_id": int,
+  "vc": VoiceClient,
+  "vc_channel": VoiceChannel,
+  "text_channel": TextChannel,
+  "read_max_chars": int,
+  "synth_queue": asyncio.Queue[str],
+  "play_queue": asyncio.Queue[str],
+  "synth_task": asyncio.Task|None,
+  "player_task": asyncio.Task|None
+}

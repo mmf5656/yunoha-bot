@@ -1,0 +1,19 @@
+
+# ---- 基本的なPython関連 ----
+# Pythonが生成するキャッシュや一時ファイル
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+.venv/
+
+.env
+logs/
+*.log
+*.out
+storage/voices/*
+
+.vscode/
+.vs/
+.github/

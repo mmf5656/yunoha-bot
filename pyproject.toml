@@ -1,0 +1,44 @@
+[project]
+name = "yunoha_bot"
+version = "0.1.0"
+description = "ふわっとやさしいゆのはちゃんBot"
+requires-python = ">=3.10"
+
+dependencies = [
+    "discord.py[voice]>=2.5.2",      # Bot 本体・VC 再生
+    "httpx>=0.28.1",                 # 非同期 HTTP クライアント
+    "aiofiles>=23.2.1",              # 非同期ファイル I/O
+    "openai>=1.24.1",                # ChatGPT / Assistants SDK
+    "python-dotenv>=1.1.0",          # .env で鍵／トークン読込み
+    "pydantic>=2.11.3"               # dataclass 代替（型保証付きモデル）※models 層で使用
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-asyncio>=0.21.0",
+    "pytest-cov>=4.1.0",
+    "black>=23.7.0",
+    "isort>=5.12.0",
+    "mypy>=1.4.1"
+]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.isort]
+profile = "black"
+line_length = 100
+
+[tool.hatch.build.targets.wheel]
+# パッケージとして配布するディレクトリを明示（__init__.py を含む）
+packages = ["cogs", "core", "models", "services"]
